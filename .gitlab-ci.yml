@@ -1,0 +1,20 @@
+stages:
+  - dev
+  - prod
+
+dev:
+  stage: dev
+  image: alpine:3.20
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+  script:
+    - echo "🧪 DEV: pipeline funcional (contenedor Alpine)"
+
+prod:
+  stage: prod
+  image: alpine:3.20
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  script:
+    - echo "🚀 PROD: pipeline funcional (contenedor Alpine)"
+

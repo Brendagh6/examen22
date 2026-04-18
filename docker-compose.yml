@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: examen
+      POSTGRES_PASSWORD: examen
+      POSTGRES_DB: examen
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: .
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://examen:examen@db:5432/examen
+      # Si usas RDS con SSL, deja estas variables en .env:
+      # DB_SSLMODE=verify-full
+      # DB_SSLROOTCERT=/app/global-bundle.pem
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    volumes:
+      # Opcional: monta el certificado RDS en el contenedor
+      - ./global-bundle.pem:/app/global-bundle.pem:ro
+
+volumes:
+  pgdata:
+
